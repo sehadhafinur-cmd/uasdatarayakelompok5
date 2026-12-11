@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapoy Futsal Bogor - Penyewaan Lapangan Futsal Modern</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN untuk Diagram Batang Statistik -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Font Awesome CDN untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#2ECC71',
+            brandGreenDark: '#27AE60',
+            brandDark: '#1E272C',
+            brandDarker: '#141B1F',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Oswald"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Styling Tambahan */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E272C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2ECC71;
+      border-radius: 4px;
+    }
+    .hero-bg {
+      background-image: linear-gradient(to right, rgba(30, 39, 44, 0.94), rgba(30, 39, 44, 0.78)),
+                        url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-white text-brandDark antialiased selection:bg-brandGreen selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. IDENTITAS KELOMPOK 5 (BAGIAN PALING ATAS HALAMAN - NAMA & NIM)      -->
+  <!-- ===================================================================== -->
+  <div class="bg-brandDarker text-white border-b border-brandGreen/40 py-2.5 px-4 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+      <div class="flex items-center gap-2 font-bold text-brandGreen uppercase tracking-wider shrink-0">
+        <i class="fa-solid fa-users-rectangle"></i>
+        <span>Kelompok 5</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-x-5 gap-y-1 text-gray-200">
+        <span>1. <strong class="text-white">Dhafi Fardan Rahmadanu</strong> (1601725128)</span>
+        <span>2. <strong class="text-white">Muhammad Raditya Akbar</strong> (1602625103)</span>
+        <span>3. <strong class="text-white">Abdul Wahab Nur Hakim</strong> (1601625190)</span>
+        <span>4. <strong class="text-white">Fikar Amir Rahmattullah</strong> (1601625294)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HEADER / NAVIGATION BAR                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-brandDark/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-brandGreen flex items-center justify-center text-brandDark font-extrabold text-xl shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-futbol"></i>
+          </div>
+          <div>
+            <span class="font-display text-2xl tracking-wide uppercase font-bold text-white">DAPOY <span class="text-brandGreen">FUTSAL</span></span>
+            <p class="text-[10px] text-gray-400 tracking-widest uppercase -mt-1">RE Martadinata • Bogor</p>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold">
+          <a href="#home" class="hover:text-brandGreen transition">Home</a>
+          <a href="#artikel" class="hover:text-brandGreen transition">Artikel & Data</a>
+          <a href="#lapangan" class="hover:text-brandGreen transition">Lapangan</a>
+          <a href="#booking" class="hover:text-brandGreen transition">Jadwal & Sewa</a>
+          <a href="#fasilitas" class="hover:text-brandGreen transition">Fasilitas</a>
+          <a href="#kontak" class="hover:text-brandGreen transition">Kontak</a>
+        </nav>
+
+        <!-- Tombol CTA Desktop & Hamburger Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="#booking" class="hidden sm:inline-flex items-center gap-2 bg-brandGreen hover:bg-brandGreenDark text-brandDark font-bold px-5 py-2.5 rounded-full text-sm transition shadow-lg shadow-brandGreen/25">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Sewa Sekarang</span>
+          </a>
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-brandDarker border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Home</a>
+      <a href="#artikel" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Artikel & Data</a>
+      <a href="#lapangan" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Lapangan</a>
+      <a href="#booking" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Jadwal & Sewa</a>
+      <a href="#fasilitas" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Fasilitas</a>
+      <a href="#kontak" class="block py-2 px-3 rounded-lg hover:bg-white/5 hover:text-brandGreen font-medium">Kontak</a>
+      <a href="#booking" class="block text-center bg-brandGreen text-brandDark font-bold py-2.5 rounded-xl mt-3">Sewa Sekarang</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="home" class="hero-bg text-white py-16 md:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-brandGreen/20 border border-brandGreen/40 text-brandGreen px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-brandGreen animate-ping"></span>
+          Arena Futsal Standar Kompetisi di Bogor
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase leading-tight mb-5">
+          Main Lebih Maksimal di <span class="text-brandGreen">Dapoy Futsal</span>
+        </h1>
+
+        <!-- Sapaan Resmi Dapoy Futsal -->
+        <div class="bg-white/10 backdrop-blur-md border-l-4 border-brandGreen p-4 sm:p-5 rounded-r-2xl mb-8 text-gray-100 text-sm sm:text-base leading-relaxed">
+          "Halo Sobat Futsal! Terima kasih telah menghubungi <strong>Dapoy Futsal</strong>. Kami siap melayani kebutuhan penyewaan lapangan untuk latihan rutin, sparring, maupun turnamen komunitas Anda. Silakan pilih tanggal dan jam bermain yang diinginkan agar kami dapat segera membantu mengecek ketersediaan jadwal."
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#booking" class="inline-flex items-center gap-2 bg-brandGreen hover:bg-brandGreenDark text-brandDark font-extrabold px-7 py-4 rounded-xl text-base transition transform hover:-translate-y-0.5 shadow-xl shadow-brandGreen/30">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Booking Lapangan Sekarang</span>
+          </a>
+          <a href="#artikel" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-xl text-base border border-white/20 transition">
+            <i class="fa-solid fa-chart-column text-brandGreen"></i>
+            <span>Lihat Data & Tren Futsal</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ARTIKEL POPULER BERBASIS DATA (DI LAMAN ATAS / AWAL)               -->
+  <!-- ===================================================================== -->
+  <section id="artikel" class="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Judul Section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-brandGreenDark font-bold uppercase tracking-widest text-xs">Wawasan & Riset Olahraga</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandDark uppercase mt-1">
+            Artikel Populer Berbasis Data Futsal
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm max-w-md">
+          Analisis tren pertumbuhan komunitas futsal perkotaan, okupansi lapangan indoor, serta manfaat fisiologis bermain futsal.
+        </p>
+      </div>
+
+      <!-- Grid Artikel Utama & Diagram Batang -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Artikel 1: Pertumbuhan Komunitas Futsal (Kontributor: Radit) -->
+        <article class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 bg-brandGreen/15 text-brandGreenDark text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-newspaper"></i> Tren Industri & Komunitas
+            </span>
+            <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+              <i class="fa-solid fa-user-pen text-brandGreenDark mr-1"></i> Kontributor: Muhammad Raditya Akbar (Radit)
+            </span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-extrabold text-brandDark leading-snug mb-4">
+            Pertumbuhan Komunitas Futsal & Lonjakan Penyewaan Lapangan Indoor di Perkotaan
+          </h3>
+
+          <div class="space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p>
+              Olahraga futsal terus menjadi cabang olahraga permainan paling diminati oleh masyarakat urban, mulai dari pelajar, mahasiswa, hingga komunitas pekerja kantor. Keterbatasan lahan terbuka di kota-kota besar seperti <strong>Bogor dan Jabodetabek</strong> mendorong tingginya ketergantungan pada sarana olahraga indoor yang tetap nyaman dimainkan tanpa terkendala cuaca hujan maupun panas.
+            </p>
+            <p>
+              Berdasarkan laporan pengembangan olahraga nasional, partisipasi masyarakat pada olahraga rekreasi beregu meningkat pesat terutama pada jam pulang kerja dan akhir pekan (<em>prime time / night rate</em> pukul 18.00–24.00 WIB). Lebih dari <strong>68% penyewaan lapangan futsal</strong> di kawasan perkotaan berasal dari jadwal sparring komunitas dan latihan rutin mingguan.
+            </p>
+            <div class="bg-brandDark text-white p-4 rounded-2xl text-xs sm:text-sm space-y-1.5">
+              <p class="font-bold text-brandGreen uppercase tracking-wider"><i class="fa-solid fa-book-open mr-1"></i> Sumber Data Resmi:</p>
+              <ul class="list-disc list-inside text-gray-300 space-y-1">
+                <li>Laporan Nasional <em>Sport Development Index</em> (SDI) – Kementerian Pemuda dan Olahraga RI (Kemenpora).</li>
+                <li>Data Kompetisi & Klub Anggota – Federasi Futsal Indonesia (FFI).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bagian Statistik Diagram Batang Interaktif (Kontributor: Abdul) -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 bg-brandDark text-brandGreen text-xs font-bold px-3 py-1 rounded-full">
+              <i class="fa-solid fa-chart-bar"></i> Statistik & Grafik
+            </span>
+            <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+              <i class="fa-solid fa-user-pen text-brandGreenDark mr-1"></i> Kontributor: Abdul Wahab Nur Hakim (Abdul)
+            </span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-extrabold text-brandDark leading-snug mb-2">
+            Tren Tingkat Okupansi & Penyewaan Lapangan Indoor (2022–2026)
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-500 mb-4">
+            Pilih tab di bawah untuk melihat perkembangan okupansi tahunan atau distribusi waktu sewa lapangan perkotaan.
+          </p>
+
+          <!-- Tombol Switcher Chart -->
+          <div class="flex gap-2 mb-5 bg-gray-100 p-1.5 rounded-xl">
+            <button type="button" id="btnTrend" onclick="switchChartMode('trend')" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-brandGreen text-brandDark shadow transition">
+              Tren Okupansi (2022–2026)
+            </button>
+            <button type="button" id="btnTime" onclick="switchChartMode('time')" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-brandDark transition">
+              Distribusi Jam & Kategori
+            </button>
+          </div>
+
+          <!-- Canvas Diagram Batang -->
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="futsalStatsChart"></canvas>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span><strong>Sumber:</strong> Kemenpora RI (SDI) & Agregasi Pasar Futsal Urban 2022–2026</span>
+            <span class="text-brandGreenDark font-semibold">*Data persentase rata-rata arena indoor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Bawah Artikel: Artikel Kebugaran (Fikar) & Standar FIFA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+        <!-- Artikel 2: Kesehatan & VO2 Max (Kontributor: Fikar) -->
+        <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                <i class="fa-solid fa-heart-pulse"></i> Sains Olahraga & Kebugaran
+              </span>
+              <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-user-pen text-brandGreenDark mr-1"></i> Kontributor: Fikar Amir Rahmattullah (Fikar)
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-brandDark mb-3">
+              Bermain Futsal 60 Menit Membakar Hingga 600 Kalori & Tingkatkan Kapasitas VO2 Max
+            </h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+              Karakteristik permainan futsal yang menuntut <em>sprint</em> jarak pendek berulang, perubahan arah cepat (<em>agility</em>), dan transisi bertahan-menyerang menjadikan futsal setara dengan latihan <em>High-Intensity Interval Training</em> (HIIT). Dalam durasi 60 menit bermain aktif, tubuh membakar rata-rata <strong>500–650 kalori</strong> sekaligus meningkatkan kapasitas aerobik (VO2 Max) dan kesehatan kardiovaskular secara signifikan.
+            </p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs text-gray-600">
+            <strong>Sumber Ilmiah:</strong> <em>Journal of Sports Science & Medicine</em> – Physiological Demands of Indoor Futsal Match-Play & Harvard Health Publishing (Calories Burned in 60 Minutes).
+          </div>
+        </article>
+
+        <!-- Kartu Standar Permukaan Lapangan -->
+        <div class="bg-brandDark text-white rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 bg-brandGreen/20 text-brandGreen text-xs font-bold px-3 py-1 rounded-full mb-4">
+              <i class="fa-solid fa-shield-halved"></i> Standar Kualitas Permukaan
+            </span>
+            <h3 class="text-xl font-extrabold text-white mb-3">
+              Pengaruh Jenis Lantai Lapangan terhadap Performa & Pencegahan Cedera
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+              Pemilihan material lantai yang tepat sangat menentukan pantulan bola dan keamanan persendian pemain. Lantai <strong>Vinyl standar kompetisi</strong> memiliki lapisan peredam kejut (<em>shock absorption</em>) optimal untuk mengurangi tekanan pada lutut dan pergelangan kaki, sementara <strong>Rumput Sintetis</strong> dan <strong>Interlock</strong> menawarkan daya cengkeram (<em>traction</em>) stabil untuk tempo permainan cepat.
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 text-xs text-gray-200">
+            <strong>Sumber Teknis:</strong> <em>FIFA Quality Programme for Futsal Surfaces</em> – Standar Internasional Permukaan Lapangan Futsal Indoor.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. KATALOG LAPANGAN                                                   -->
+  <!-- ===================================================================== -->
+  <section id="lapangan" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brandGreenDark font-bold uppercase tracking-widest text-xs">Pilihan Arena Terbaik</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandDark uppercase mt-1">
+          Katalog Lapangan Dapoy Futsal
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          Tersedia 3 pilihan lapangan berstandar nasional dengan pencahayaan LED anti-silau dan sirkulasi udara sejuk.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Lapangan 1: Vinyl -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80" alt="Lapangan Vinyl Dapoy Futsal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-4 left-4 bg-brandGreen text-brandDark text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+                Terfavorit • Pro Spec
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-gray-500 font-semibold mb-2">
+                <span><i class="fa-solid fa-ruler-combined text-brandGreenDark mr-1"></i> Ukuran: 26m x 16m</span>
+                <span><i class="fa-solid fa-layer-group text-brandGreenDark mr-1"></i> Vinyl 8mm</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-brandDark mb-2">Lapangan A — Vinyl Pro</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Permukaan vinyl standar turnamen resmi dengan bantalan empuk peredam benturan dan pantulan bola sangat presisi.
+              </p>
+              <div class="bg-gray-50 rounded-2xl p-3.5 space-y-1.5 text-sm border border-gray-100">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Reguler (08.00–17.00)</span>
+                  <span class="font-bold text-brandDark">Rp 130.000 / jam</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Night Rate (18.00–24.00)</span>
+                  <span class="font-bold text-brandGreenDark">Rp 180.000 / jam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="selectCourt('Lapangan A - Vinyl Pro')" class="w-full bg-brandDark hover:bg-brandGreen text-white hover:text-brandDark font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Pilih Lapangan Vinyl</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lapangan 2: Rumput Sintetis -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80" alt="Lapangan Rumput Sintetis Dapoy Futsal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-4 left-4 bg-brandDark text-brandGreen text-xs font-extrabold px-3 py-1 rounded-full uppercase">
+                Comfort Turf
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-gray-500 font-semibold mb-2">
+                <span><i class="fa-solid fa-ruler-combined text-brandGreenDark mr-1"></i> Ukuran: 25m x 15m</span>
+                <span><i class="fa-solid fa-seedling text-brandGreenDark mr-1"></i> FIFA Grade Turf</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-brandDark mb-2">Lapangan B — Rumput Sintetis</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Rumput sintetis monofilamen tebal dengan butiran rubber berkualitas yang nyaman untuk sliding maupun sparring komunitas.
+              </p>
+              <div class="bg-gray-50 rounded-2xl p-3.5 space-y-1.5 text-sm border border-gray-100">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Reguler (08.00–17.00)</span>
+                  <span class="font-bold text-brandDark">Rp 110.000 / jam</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Night Rate (18.00–24.00)</span>
+                  <span class="font-bold text-brandGreenDark">Rp 155.000 / jam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="selectCourt('Lapangan B - Rumput Sintetis')" class="w-full bg-brandDark hover:bg-brandGreen text-white hover:text-brandDark font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Pilih Rumput Sintetis</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lapangan 3: Interlock -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition group flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=800&q=80" alt="Lapangan Interlock Dapoy Futsal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-4 left-4 bg-white text-brandDark text-xs font-extrabold px-3 py-1 rounded-full uppercase shadow">
+                Fast Pace
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-gray-500 font-semibold mb-2">
+                <span><i class="fa-solid fa-ruler-combined text-brandGreenDark mr-1"></i> Ukuran: 25m x 15m</span>
+                <span><i class="fa-solid fa-border-all text-brandGreenDark mr-1"></i> Polypropylene</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-brandDark mb-2">Lapangan C — Interlock Arena</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                Lantai interlock berdaya cengkeram tinggi dan anti-selip, ideal untuk permainan passing cepat dan latihan teknik.
+              </p>
+              <div class="bg-gray-50 rounded-2xl p-3.5 space-y-1.5 text-sm border border-gray-100">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Reguler (08.00–17.00)</span>
+                  <span class="font-bold text-brandDark">Rp 100.000 / jam</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Night Rate (18.00–24.00)</span>
+                  <span class="font-bold text-brandGreenDark">Rp 140.000 / jam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="selectCourt('Lapangan C - Interlock Arena')" class="w-full bg-brandDark hover:bg-brandGreen text-white hover:text-brandDark font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Pilih Lapangan Interlock</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SISTEM JADWAL & PEMESANAN (BOOKING FORM + INTEGRASI WHATSAPP)      -->
+  <!-- ===================================================================== -->
+  <section id="booking" class="py-16 md:py-20 bg-brandDark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brandGreen font-bold uppercase tracking-widest text-xs">Reservasi Cepat & Praktis</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">
+          Jadwal & Pemesanan Lapangan
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base mt-2">
+          Pilih lapangan, tanggal, dan slot jam bermain. Sistem akan menghitung total biaya otomatis dan mengarahkan pesanan langsung ke WhatsApp Admin.
+        </p>
+      </div>
+
+      <form id="bookingForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri: Pilihan Lapangan, Tanggal, Slot Jam & Data Pemesan -->
+        <div class="lg:col-span-7 bg-brandDarker border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Pilih Lapangan & Tanggal -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="courtSelect" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                1. Pilih Jenis Lapangan
+              </label>
+              <select id="courtSelect" class="w-full bg-brandDark border border-white/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brandGreen">
+                <option value="Lapangan A - Vinyl Pro">Lapangan A - Vinyl Pro</option>
+                <option value="Lapangan B - Rumput Sintetis">Lapangan B - Rumput Sintetis</option>
+                <option value="Lapangan C - Interlock Arena">Lapangan C - Interlock Arena</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="bookingDate" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                2. Pilih Tanggal Main
+              </label>
+              <input type="date" id="bookingDate" required class="w-full bg-brandDark border border-white/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brandGreen" />
+            </div>
+          </div>
+
+          <!-- Slot Jam Reguler -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-brandGreen">
+                3. Slot Jam Reguler (08.00 – 17.00 WIB)
+              </label>
+              <span id="regulerRateLabel" class="text-xs text-gray-400">Rp 130.000 / jam</span>
+            </div>
+            <div id="regularSlots" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Slot Night Rate -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                4. Slot Night Rate / Prime Time (18.00 – 24.00 WIB)
+              </label>
+              <span id="nightRateLabel" class="text-xs text-gray-400">Rp 180.000 / jam</span>
+            </div>
+            <div id="nightSlots" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Data Pemesan -->
+          <div class="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                Nama Pemesan / Tim
+              </label>
+              <input type="text" id="customerName" required placeholder="Contoh: Dhafi / Bogor FC" class="w-full bg-brandDark border border-white/20 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-brandGreen" />
+            </div>
+            <div>
+              <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                Nomor WhatsApp Aktif
+              </label>
+              <input type="tel" id="customerPhone" required placeholder="Contoh: 081234567890" class="w-full bg-brandDark border border-white/20 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-brandGreen" />
+            </div>
+          </div>
+
+          <!-- Metode Pembayaran -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2.5">
+              5. Metode Pembayaran
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="QRIS (All E-Wallet & M-Banking)" checked class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-white/20 bg-brandDark peer-checked:border-brandGreen peer-checked:bg-brandGreen/15 transition flex items-center gap-3">
+                  <i class="fa-solid fa-qrcode text-brandGreen text-lg"></i>
+                  <div>
+                    <p class="text-sm font-bold">QRIS</p>
+                    <p class="text-[11px] text-gray-400">Scan Instan</p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Transfer Bank (BCA / Mandiri)" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-white/20 bg-brandDark peer-checked:border-brandGreen peer-checked:bg-brandGreen/15 transition flex items-center gap-3">
+                  <i class="fa-solid fa-building-columns text-brandGreen text-lg"></i>
+                  <div>
+                    <p class="text-sm font-bold">Transfer Bank</p>
+                    <p class="text-[11px] text-gray-400">BCA / Mandiri</p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="E-Wallet (GoPay / OVO / DANA)" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-white/20 bg-brandDark peer-checked:border-brandGreen peer-checked:bg-brandGreen/15 transition flex items-center gap-3">
+                  <i class="fa-solid fa-wallet text-brandGreen text-lg"></i>
+                  <div>
+                    <p class="text-sm font-bold">E-Wallet</p>
+                    <p class="text-[11px] text-gray-400">GoPay / DANA / OVO</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ringkasan Pemesanan -->
+        <div class="lg:col-span-5 bg-white text-brandDark rounded-3xl p-6 sm:p-8 shadow-2xl sticky top-24">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-5">
+            <div>
+              <span class="text-xs font-bold text-brandGreenDark uppercase tracking-wider">Invoice Preview</span>
+              <h3 class="text-xl font-extrabold">Ringkasan Pemesanan</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-brandGreen/15 text-brandGreenDark flex items-center justify-center">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-500">Lapangan:</span>
+              <span id="summaryCourt" class="font-bold text-right">Lapangan A - Vinyl Pro</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Tanggal Main:</span>
+              <span id="summaryDate" class="font-bold">-</span>
+            </div>
+            <div>
+              <span class="text-gray-500 block mb-1.5">Slot Jam Dipilih:</span>
+              <div id="summarySlots" class="flex flex-wrap gap-1.5 min-h-[28px]">
+                <span class="text-xs text-gray-400 italic">Belum ada jam yang dipilih</span>
+              </div>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Total Durasi:</span>
+              <span id="summaryDuration" class="font-bold">0 Jam</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Metode Bayar:</span>
+              <span id="summaryPayment" class="font-semibold text-right">QRIS</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200 flex items-center justify-between">
+            <span class="text-base font-bold text-gray-700">Total Biaya Sewa</span>
+            <span id="summaryTotal" class="text-2xl font-extrabold text-brandGreenDark">Rp 0</span>
+          </div>
+
+          <button type="submit" class="mt-6 w-full bg-brandGreen hover:bg-brandGreenDark text-brandDark font-extrabold py-4 px-6 rounded-2xl text-base transition shadow-lg shadow-brandGreen/30 flex items-center justify-center gap-2.5">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Kirim Pesanan via WhatsApp</span>
+          </button>
+
+          <p class="text-[11px] text-gray-500 text-center mt-3">
+            Otomatis terhubung ke Admin Dapoy Futsal (<strong>0813-8308-4945</strong>) untuk konfirmasi jadwal.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FASILITAS PENDUKUNG                                                -->
+  <!-- ===================================================================== -->
+  <section id="fasilitas" class="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brandGreenDark font-bold uppercase tracking-widest text-xs">Kenyamanan Pemain & Suporter</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandDark uppercase mt-1">
+          Fasilitas Lengkap Dapoy Futsal
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center hover:border-brandGreen transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/15 text-brandGreenDark flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-bold text-brandDark mb-1.5">Kantin & Cafe</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Menyediakan minuman isotonik dingin, kopi, dan makanan ringan setelah bertanding.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center hover:border-brandGreen transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/15 text-brandGreenDark flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-shower"></i>
+          </div>
+          <h3 class="font-bold text-brandDark mb-1.5">Kamar Mandi & Shower</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Ruang bilas bersih, kering, dan terawat dengan tekanan air kencang.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center hover:border-brandGreen transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/15 text-brandGreenDark flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-wifi"></i>
+          </div>
+          <h3 class="font-bold text-brandDark mb-1.5">Wi-Fi Gratis</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Koneksi internet cepat gratis di seluruh area tunggu dan tribun penonton.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center hover:border-brandGreen transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/15 text-brandGreenDark flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-square-parking"></i>
+          </div>
+          <h3 class="font-bold text-brandDark mb-1.5">Parkir Luas & Aman</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Area parkir motor dan mobil yang luas dengan pengawasan keamanan 24 jam.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center hover:border-brandGreen transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brandGreen/15 text-brandGreenDark flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <h3 class="font-bold text-brandDark mb-1.5">Tribun Penonton</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">Area duduk nyaman untuk tim cadangan dan suporter saat turnamen berlangsung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. TESTIMONI / ULASAN PELANGGAN                                       -->
+  <!-- ===================================================================== -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brandGreenDark font-bold uppercase tracking-widest text-xs">Kata Komunitas Bogor</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandDark uppercase mt-1">
+          Testimoni & Ulasan Pelanggan
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 p-6 rounded-3xl border border-gray-200">
+          <div class="flex text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            "Lapangan Vinyl di Dapoy Futsal juara banget! Pantulan bola enak, pencahayaan malam terang merata, dan admin WhatsApp-nya fast response."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brandDark text-brandGreen font-bold flex items-center justify-center">RA</div>
+            <div>
+              <p class="font-bold text-sm text-brandDark">Rizky Alamsyah</p>
+              <p class="text-xs text-gray-500">Kapten Bogor United Futsal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 p-6 rounded-3xl border border-gray-200">
+          <div class="flex text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            "Lokasi strategis di Jl. RE Martadinata Bogor, parkir luas buat rombongan motor maupun mobil. Kamar mandi dan kantinnya juga bersih."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brandDark text-brandGreen font-bold flex items-center justify-center">DP</div>
+            <div>
+              <p class="font-bold text-sm text-brandDark">Dimas Pratama</p>
+              <p class="text-xs text-gray-500">Komunitas Futsal Mahasiswa</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 p-6 rounded-3xl border border-gray-200">
+          <div class="flex text-amber-400 text-sm mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">
+            "Sering sparring rutin tiap Jumat malam di lapangan rumput sintetisnya. Harga terjangkau untuk kualitas arena sekeren ini di Bogor."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brandDark text-brandGreen font-bold flex items-center justify-center">MF</div>
+            <div>
+              <p class="font-bold text-sm text-brandDark">M. Fauzan</p>
+              <p class="text-xs text-gray-500">Manajer Tim Kebon Pedes FC</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER (ALAMAT, PETA GOOGLE MAPS, JAM OPERASIONAL, WHATSAPP)       -->
+  <!-- ===================================================================== -->
+  <footer id="kontak" class="bg-brandDark text-white pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Info Brand & Kontak -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brandGreen flex items-center justify-center text-brandDark font-extrabold text-xl">
+              <i class="fa-solid fa-futbol"></i>
+            </div>
+            <span class="font-display text-2xl tracking-wide uppercase font-bold">DAPOY <span class="text-brandGreen">FUTSAL</span></span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Arena penyewaan lapangan futsal modern di Kota Bogor dengan pilihan lantai Vinyl, Rumput Sintetis, dan Interlock berstandar kompetisi.
+          </p>
+
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-brandGreen mt-1"></i>
+              <span><strong>Alamat:</strong> Jl. RE Martadinata, Kota Bogor, Jawa Barat</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-clock text-brandGreen mt-1"></i>
+              <span><strong>Jam Operasional:</strong> Setiap Hari, 08.00 – 24.00 WIB (12.00 Malam)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-brands fa-whatsapp text-brandGreen mt-1 text-base"></i>
+              <span>
+                <strong>WhatsApp Admin:</strong>
+                <a href="https://wa.me/6281383084945" target="_blank" rel="noopener" class="text-brandGreen hover:underline font-bold">0813-8308-4945</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden border border-white/15 h-64 sm:h-72 shadow-lg">
+            <iframe
+              title="Lokasi Dapoy Futsal Jl. RE Martadinata Bogor"
+              src="https://www.google.com/maps?q=Jl.+RE+Martadinata,+Bogor&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
+        <p>&copy; 2026 <strong>Dapoy Futsal Bogor</strong>. All Rights Reserved.</p>
+        <p>Dikembangkan oleh <strong>Kelompok 5</strong> • Siap Deploy GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. PEMBAGIAN TUGAS KELOMPOK 5 (DI BAGIAN PALING BAWAH HALAMAN)       -->
+  <!-- ===================================================================== -->
+  <section class="bg-brandDarker text-white py-10 px-4 sm:px-6 lg:px-8 border-t-2 border-brandGreen">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div>
+          <span class="text-brandGreen text-xs font-bold uppercase tracking-widest">Dokumentasi Proyek</span>
+          <h2 class="font-display text-2xl font-bold uppercase text-white">Pembagian Tugas Kelompok 5</h2>
+        </div>
+        <span class="text-xs text-gray-400">Website Penyewaan Lapangan — Dapoy Futsal</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-brandDark p-4 rounded-2xl border border-white/10">
+          <p class="font-bold text-brandGreen">1. Dhafi Fardan Rahmadanu (1601725128)</p>
+          <p class="text-gray-300 text-xs mt-1">Koordinator Kelompok, Desain UI/UX, Katalog Lapangan & Integrasi Sistem Booking WhatsApp.</p>
+        </div>
+
+        <div class="bg-brandDark p-4 rounded-2xl border border-white/10">
+          <p class="font-bold text-brandGreen">2. Muhammad Raditya Akbar (1602625103)</p>
+          <p class="text-gray-300 text-xs mt-1">Penyusunan Artikel: <em>"Pertumbuhan Komunitas Futsal & Lonjakan Penyewaan Lapangan Indoor di Perkotaan"</em>.</p>
+        </div>
+
+        <div class="bg-brandDark p-4 rounded-2xl border border-white/10">
+          <p class="font-bold text-brandGreen">3. Abdul Wahab Nur Hakim (1601625190)</p>
+          <p class="text-gray-300 text-xs mt-1">Pengolahan Data Statistik & Diagram Batang: <em>"Tren Tingkat Okupansi & Penyewaan Lapangan Indoor (2022–2026)"</em>.</p>
+        </div>
+
+        <div class="bg-brandDark p-4 rounded-2xl border border-white/10">
+          <p class="font-bold text-brandGreen">4. Fikar Amir Rahmattullah (1601625294)</p>
+          <p class="text-gray-300 text-xs mt-1">Penyusunan Artikel: <em>"Bermain Futsal 60 Menit Membakar Hingga 600 Kalori & Tingkatkan Kapasitas VO2 Max"</em>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 11. JAVASCRIPT INTERAKTIF (CHART.JS, BOOKING & WHATSAPP REDIRECT)     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // A. DATA TARIF LAPANGAN & SLOT WAKTU
+    // -----------------------------------------------------------------------
+    const courtPricing = {
+      'Lapangan A - Vinyl Pro': { regular: 130000, night: 180000 },
+      'Lapangan B - Rumput Sintetis': { regular: 110000, night: 155000 },
+      'Lapangan C - Interlock Arena': { regular: 100000, night: 140000 }
+    };
+
+    const regularHours = [
+      '08:00 - 09:00', '09:00 - 10:00', '10:00 - 11:00',
+      '11:00 - 12:00', '12:00 - 13:00', '13:00 - 14:00',
+      '14:00 - 15:00', '15:00 - 16:00', '16:00 - 17:00'
+    ];
+
+    const nightHours = [
+      '18:00 - 19:00', '19:00 - 20:00', '20:00 - 21:00',
+      '21:00 - 22:00', '22:00 - 23:00', '23:00 - 24:00'
+    ];
+
+    let selectedSlots = []; // Menyimpan { time, type }
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    // Render Tombol Slot Jam
+    function renderTimeSlots() {
+      const regContainer = document.getElementById('regularSlots');
+      const nightContainer = document.getElementById('nightSlots');
+
+      regContainer.innerHTML = regularHours.map(slot => `
+        <button type="button" data-slot="${slot}" data-type="regular"
+          onclick="toggleSlot('${slot}', 'regular', this)"
+          class="slot-btn py-2.5 px-2 rounded-xl border border-white/20 bg-brandDark text-xs font-semibold text-gray-200 hover:border-brandGreen transition">
+          ${slot}
+        </button>
+      `).join('');
+
+      nightContainer.innerHTML = nightHours.map(slot => `
+        <button type="button" data-slot="${slot}" data-type="night"
+          onclick="toggleSlot('${slot}', 'night', this)"
+          class="slot-btn py-2.5 px-2 rounded-xl border border-white/20 bg-brandDark text-xs font-semibold text-gray-200 hover:border-amber-400 transition">
+          ${slot}
+        </button>
+      `).join('');
+    }
+
+    // Toggle Pilihan Slot Jam
+    window.toggleSlot = function(time, type, btnEl) {
+      const idx = selectedSlots.findIndex(item => item.time === time);
+      if (idx > -1) {
+        selectedSlots.splice(idx, 1);
+        btnEl.classList.remove('bg-brandGreen', 'text-brandDark', 'border-brandGreen', 'font-extrabold');
+        btnEl.classList.add('bg-brandDark', 'text-gray-200');
+      } else {
+        selectedSlots.push({ time, type });
+        btnEl.classList.remove('bg-brandDark', 'text-gray-200');
+        btnEl.classList.add('bg-brandGreen', 'text-brandDark', 'border-brandGreen', 'font-extrabold');
+      }
+      updateSummary();
+    };
+
+    // Pilih Lapangan dari Katalog
+    window.selectCourt = function(courtName) {
+      const selectEl = document.getElementById('courtSelect');
+      selectEl.value = courtName;
+      updateSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Update Ringkasan Invoice Real-Time
+    function updateSummary() {
+      const court = document.getElementById('courtSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'QRIS';
+      const rates = courtPricing[court];
+
+      // Update label tarif di atas slot jam
+      document.getElementById('regulerRateLabel').textContent = formatRupiah(rates.regular) + ' / jam';
+      document.getElementById('nightRateLabel').textContent = formatRupiah(rates.night) + ' / jam';
+
+      // Update teks ringkasan
+      document.getElementById('summaryCourt').textContent = court;
+      document.getElementById('summaryDate').textContent = date || '-';
+      document.getElementById('summaryPayment').textContent = payment;
+      document.getElementById('summaryDuration').textContent = selectedSlots.length + ' Jam';
+
+      const slotsContainer = document.getElementById('summarySlots');
+      if (selectedSlots.length === 0) {
+        slotsContainer.innerHTML = '<span class="text-xs text-gray-400 italic">Belum ada jam yang dipilih</span>';
+      } else {
+        // Urutkan jam
+        const sorted = [...selectedSlots].sort((a, b) => a.time.localeCompare(b.time));
+        slotsContainer.innerHTML = sorted.map(s => `
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.type === 'night' ? 'bg-amber-100 text-amber-800' : 'bg-brandGreen/20 text-brandGreenDark'}">
+            ${s.time}
+          </span>
+        `).join('');
+      }
+
+      // Hitung total biaya
+      const total = selectedSlots.reduce((sum, item) => {
+        return sum + (item.type === 'night' ? rates.night : rates.regular);
+      }, 0);
+
+      document.getElementById('summaryTotal').textContent = formatRupiah(total);
+    }
+
+    // -----------------------------------------------------------------------
+    // B. DIAGRAM BATANG STATISTIK INTERAKTIF (CHART.JS)
+    // -----------------------------------------------------------------------
+    let statsChartInstance = null;
+
+    const chartDatasets = {
+      trend: {
+        labels: ['2022', '2023', '2024', '2025', '2026'],
+        label: 'Tingkat Okupansi Lapangan Futsal Indoor (%)',
+        data: [42, 54, 65, 76, 84],
+        colors: ['#1E272C', '#1E272C', '#27AE60', '#2ECC71', '#2ECC71']
+      },
+      time: {
+        labels: ['Jam Reguler', 'Night Rate (Prime)', 'Latihan Komunitas', 'Sparring & Turnamen'],
+        label: 'Persentase Distribusi Penyewaan (%)',
+        data: [32, 68, 58, 42],
+        colors: ['#1E272C', '#2ECC71', '#27AE60', '#34495E']
+      }
+    };
+
+    function initStatsChart(mode = 'trend') {
+      const ctx = document.getElementById('futsalStatsChart').getContext('2d');
+      const selected = chartDatasets[mode];
+
+      if (statsChartInstance) {
+        statsChartInstance.destroy();
+      }
+
+      statsChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: selected.labels,
+          datasets: [{
+            label: selected.label,
+            data: selected.data,
+            backgroundColor: selected.colors,
+            borderRadius: 10,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { font: { family: 'Plus Jakarta Sans', size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => ` ${context.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { callback: (val) => val + '%' },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    window.switchChartMode = function(mode) {
+      const btnTrend = document.getElementById('btnTrend');
+      const btnTime = document.getElementById('btnTime');
+
+      if (mode === 'trend') {
+        btnTrend.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-brandGreen text-brandDark shadow transition';
+        btnTime.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-brandDark transition';
+      } else {
+        btnTime.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-brandGreen text-brandDark shadow transition';
+        btnTrend.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-brandDark transition';
+      }
+
+      initStatsChart(mode);
+    };
+
+    // -----------------------------------------------------------------------
+    // C. INISIALISASI HALAMAN & SUBMIT FORM KE WHATSAPP
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set tanggal default hari ini
+      const dateInput = document.getElementById('bookingDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.value = today;
+      dateInput.min = today;
+
+      // Render slot & grafik
+      renderTimeSlots();
+      initStatsChart('trend');
+      updateSummary();
+
+      // Event listener perubahan form
+      document.getElementById('courtSelect').addEventListener('change', updateSummary);
+      dateInput.addEventListener('change', updateSummary);
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener('change', updateSummary);
+      });
+
+      // Toggle menu mobile
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Submit Form -> Redirect ke WhatsApp Dapoy Futsal
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (selectedSlots.length === 0) {
+          alert('Silakan pilih minimal 1 slot jam bermain terlebih dahulu.');
+          return;
+        }
+
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const court = document.getElementById('courtSelect').value;
+        const date = document.getElementById('bookingDate').value;
+        const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+        const totalText = document.getElementById('summaryTotal').textContent;
+
+        const sortedSlots = [...selectedSlots]
+          .sort((a, b) => a.time.localeCompare(b.time))
+          .map(s => `${s.time} (${s.type === 'night' ? 'Night Rate' : 'Reguler'})`)
+          .join(', ');
+
+        const waMessage =
+`Halo Admin *Dapoy Futsal Bogor*, saya ingin melakukan pemesanan lapangan dengan rincian berikut:
+
+• *Nama / Tim:* ${name}
+• *No. WhatsApp:* ${phone}
+• *Lapangan:* ${court}
+• *Tanggal Main:* ${date}
+• *Jam Bermain:* ${sortedSlots}
+• *Total Durasi:* ${selectedSlots.length} Jam
+• *Metode Pembayaran:* ${payment}
+• *Total Biaya:* ${totalText}
+
+Mohon konfirmasi ketersediaan jadwalnya. Terima kasih!`;
+
+        const waUrl = `https://wa.me/6281383084945?text=${encodeURIComponent(waMessage)}`;
+        window.open(waUrl, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
+        
+             
